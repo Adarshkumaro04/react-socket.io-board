@@ -1,0 +1,169 @@
+/* Basic reset and app container */
+.app-container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Layout: whiteboard + sidebar */
+.room-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: #f8f9fa;
+  overflow: hidden;
+}
+
+/* Whiteboard area (main) */
+.whiteboard-area {
+  flex: 1 1 0;
+  overflow: hidden;
+  background: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Video Sidebar */
+.video-sidebar {
+  flex: 0 0 340px;
+  width: 340px;
+  max-width: 98vw;
+  background: #191a24;
+  border-left: 1px solid #232433;
+  box-shadow: -3px 0 14px rgba(30, 30, 80, 0.10);
+  padding: 28px 12px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+/* Close button inside sidebar */
+.video-panel-close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  background: #fc4444;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 2.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 20;
+  transition: background 0.18s, transform 0.12s;
+}
+
+.video-panel-close:hover {
+  background: #c91b1b;
+  transform: scale(1.1);
+}
+
+/* Video grid container */
+.video-grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 15px;
+  width: 100%;
+}
+
+/* Video tile container */
+.video-container {
+  background: #111217;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(30, 30, 50, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Video element styling */
+.video-element {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+  background-color: black;
+}
+
+/* Name tag */
+.video-name-tag {
+  color: #eee;
+  padding: 6px 0;
+  background: #23232d;
+  border-radius: 0 0 8px 8px;
+  text-align: center;
+  width: 100%;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+/* Floating button to open video panel */
+.video-panel-open {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 120;
+  background: #3874f2;
+  color: #fff;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 25px;
+  box-shadow: 0 3px 14px rgba(60, 60, 100, 0.10);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.video-panel-open:hover {
+  background: #254ea7;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .room-layout {
+    flex-direction: column;
+  }
+
+  .video-sidebar {
+    width: 100vw;
+    max-width: 100vw;
+    border-left: none;
+    border-top: 1px solid #232433;
+    box-shadow: none;
+    padding: 12px 12px 10px 12px;
+    height: auto;
+    max-height: 320px;
+  }
+
+  .whiteboard-area {
+    min-height: 350px;
+  }
+
+  .video-panel-open {
+    bottom: 20px;
+    left: 20px;
+    padding: 10px 18px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .video-panel-open {
+    bottom: 15px;
+    left: 15px;
+    padding: 9px 16px;
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,36 @@
+/* Responsive chat bar styles */
+.chat-bar {
+  width: 100%;
+  max-width: 400px;
+  min-width: 220px;
+  height: 100vh;
+  background: #222;
+  color: #fff;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.chat-bar.closed {
+  transform: translateX(100%);
+}
+
+.chat-bar.open {
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .chat-bar {
+    width: 100vw;
+    min-width: 0;
+    max-width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
